@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Smart Grocery List Scanner</title>
+<script src="servers.js"></script>
 <style>
   body{font-family:Roboto,Arial,sans-serif;background:#f0f2f5;margin:0;padding:16px;color:#222}
   .card{background:#fff;border-radius:18px;padding:20px;max-width:520px;margin:0 auto;box-shadow:0 4px 14px rgba(0,0,0,.08)}
@@ -36,7 +37,7 @@
 </div>
 
 <script>
-const WEBHOOK = "https://s30.n8n.alexaiautomations.com/webhook/sg03-list-scan";
+const WEBHOOK_PATH = "/webhook/sg03-list-scan";   // server addresses are in servers.js
 const fileInput = document.getElementById("file");
 const preview = document.getElementById("preview");
 const goBtn = document.getElementById("go");
@@ -127,7 +128,7 @@ goBtn.onclick = async () => {
   out.innerHTML = "";
   out.appendChild(el("div", "⏳ Reading your list... (10-20 seconds)", "box warn"));
   try {
-    const res = await fetch(WEBHOOK, {
+    const res = await sgFetch(WEBHOOK_PATH, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ image_base64: imageBase64, mime_type: "image/jpeg" })
